@@ -1,0 +1,646 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+<title>The Golden Hour | Charu</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --gold:#d8b66e;
+ --light:#f4e7c9;
+ --muted:#b7a88c;
+ --dark:#080706;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 45%,#251b0e 0%,#100d08 48%,#070605 100%);
+ color:var(--light);
+ font-family:Georgia,'Times New Roman',serif;
+ overflow-x:hidden;
+}
+
+#sky{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.star{
+ position:absolute;
+ width:2px;
+ height:2px;
+ background:#f5d99b;
+ border-radius:50%;
+ box-shadow:0 0 9px #d8b66e;
+ animation:shine 3s infinite alternate;
+}
+
+@keyframes shine{
+ from{opacity:.15;transform:scale(.6)}
+ to{opacity:1;transform:scale(1.5)}
+}
+
+.particle{
+ position:absolute;
+ bottom:-15px;
+ width:3px;
+ height:3px;
+ background:var(--gold);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--gold);
+ animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+ to{transform:translateY(-110vh) translateX(30px);opacity:0}
+}
+
+header{
+ position:absolute;
+ z-index:3;
+ top:25px;
+ left:6%;
+ right:6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:var(--gold);
+ font:10px Arial,sans-serif;
+ letter-spacing:3px;
+}
+
+main{
+ position:relative;
+ z-index:2;
+}
+
+.screen{
+ min-height:100vh;
+ padding:100px 20px 70px;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ animation:appear .8s ease both;
+}
+
+.screen.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+ color:var(--gold);
+ font:10px Arial,sans-serif;
+ letter-spacing:4px;
+ margin-bottom:35px;
+}
+
+.symbol{
+ color:var(--gold);
+ font-size:55px;
+ margin-bottom:25px;
+ text-shadow:0 0 35px #d8b66e66;
+}
+
+h1{
+ font-size:clamp(55px,11vw,110px);
+ font-weight:400;
+ line-height:1.05;
+}
+
+h1 span,.gold{color:var(--gold);font-style:italic}
+
+.name{
+ letter-spacing:12px;
+ text-shadow:0 0 45px #d8b66e25;
+}
+
+.subtitle{
+ max-width:600px;
+ margin-top:25px;
+ color:#c6b89e;
+ font-size:clamp(18px,3vw,24px);
+ line-height:1.7;
+ font-style:italic;
+}
+
+.description{
+ max-width:570px;
+ margin-top:22px;
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.9;
+}
+
+.btn{
+ display:inline-block;
+ margin-top:38px;
+ min-width:210px;
+ padding:17px 25px;
+ border:1px solid #b89552;
+ background:linear-gradient(120deg,#171109,#211809);
+ color:#e6ca91;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.btn:hover{
+ background:#d1ad68;
+ color:#100d07;
+ box-shadow:0 0 35px #d8b66e44;
+ transform:translateY(-3px);
+}
+
+.back{
+ border:0;
+ background:transparent;
+ color:#9d8963;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ cursor:pointer;
+ margin-top:20px;
+ padding:12px;
+}
+
+.card{
+ width:min(100%,650px);
+ padding:clamp(25px,5vw,45px);
+ margin-top:10px;
+ text-align:left;
+ background:linear-gradient(145deg,#1d170e,#0e0b07);
+ border:1px solid #70552e;
+ box-shadow:0 15px 80px #0008;
+}
+
+.card .ornament{
+ text-align:center;
+ color:var(--gold);
+ font-size:35px;
+ margin-bottom:20px;
+}
+
+.card h2{
+ font-size:35px;
+ font-weight:400;
+ color:var(--gold);
+ margin-bottom:22px;
+}
+
+.card p{
+ color:#d7c9ae;
+ font-size:19px;
+ line-height:1.9;
+ margin-bottom:17px;
+}
+
+.sign{
+ margin-top:25px;
+ color:var(--gold)!important;
+ font-style:italic;
+}
+
+.months{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ width:min(100%,500px);
+ margin-top:35px;
+}
+
+.month{
+ padding:15px 5px;
+ background:#17120b;
+ border:1px solid #69512d;
+ color:#d8bd87;
+ font:10px Arial,sans-serif;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.month:hover,.month.selected{
+ background:#c8a35e;
+ color:#100d07;
+}
+
+.wish{
+ width:min(100%,500px);
+ min-height:105px;
+ padding:25px;
+ margin-top:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border:1px solid #6c522d;
+ background:#17120b;
+ color:#e0c38b;
+ font-size:20px;
+ line-height:1.7;
+}
+
+.final-orbit{
+ width:105px;
+ height:105px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ color:var(--gold);
+ font-size:45px;
+ margin-bottom:35px;
+ box-shadow:0 0 45px #d8b66e22,inset 0 0 30px #d8b66e15;
+ animation:pulse 3s infinite alternate;
+}
+
+@keyframes pulse{
+ to{box-shadow:0 0 75px #d8b66e55,inset 0 0 40px #d8b66e30}
+}
+
+.quote{
+ max-width:550px;
+ margin-top:35px;
+ padding:25px 15px;
+ border-top:1px solid #745a32;
+ border-bottom:1px solid #745a32;
+ color:#e3c58a;
+ font-size:22px;
+ font-style:italic;
+ line-height:1.8;
+}
+
+.footer{
+ margin-top:35px;
+ color:#907b53;
+ font:9px Arial,sans-serif;
+ letter-spacing:3px;
+}
+
+@media(max-width:500px){
+ header{font-size:8px;letter-spacing:2px}
+ .screen{padding:90px 20px 65px}
+ .name{letter-spacing:6px}
+ .card{padding:25px 20px}
+ .card p{font-size:17px}
+ .months{gap:7px}
+ .month{padding:14px 2px;font-size:9px}
+ .quote{font-size:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+ animation:none!important;
+ transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<header>
+ <span>✦ THE GOLDEN HOUR</span>
+ <span>2027</span>
+</header>
+
+<main>
+
+<!-- OPENING -->
+
+<section class="screen active" id="opening">
+
+ <p class="eyebrow">AN UNEXPECTED LITTLE SURPRISE</p>
+
+ <div class="symbol">✧</div>
+
+ <p class="subtitle">A universe of little things, created for</p>
+
+ <h1 class="name">CHARU<span>.</span></h1>
+
+ <p class="description">
+ Some people make ordinary moments feel extraordinary.
+ </p>
+
+ <button class="btn" data-next="chapter">
+ ENTER YOUR UNIVERSE ✦
+ </button>
+
+ <p class="footer">A LITTLE SOMETHING FROM ATHARVA</p>
+
+</section>
+
+<!-- CHAPTER -->
+
+<section class="screen" id="chapter">
+
+ <p class="eyebrow">THE BEGINNING OF SOMETHING NEW</p>
+
+ <div class="symbol">✦</div>
+
+ <h1>
+ Another year.<br>
+ <span>Another chapter.</span>
+ </h1>
+
+ <p class="subtitle">
+ The stars remain, the clock moves forward,
+ and another beautiful chapter waits to be written.
+ </p>
+
+ <p class="description">
+ But before the new chapter begins,
+ there are a few words I wanted you to read.
+ </p>
+
+ <button class="btn" data-next="letter">
+ OPEN YOUR LETTER →
+ </button>
+
+ <button class="back" data-next="opening">← GO BACK</button>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="screen" id="letter">
+
+ <p class="eyebrow">SOMETHING FROM MY HEART</p>
+
+ <div class="card">
+
+  <div class="ornament">❧</div>
+
+  <h2>Dear Charu,</h2>
+
+  <p>
+   Before another year begins, I just want you to know
+   how genuinely special you are.
+  </p>
+
+  <p>
+   I hope this year gives you beautiful reasons to smile,
+   courage to chase your dreams and strength to overcome
+   every little obstacle that comes your way.
+  </p>
+
+  <p>
+   I hope you never forget how capable you are.
+   I hope you see yourself with the same kindness
+   that you so effortlessly deserve.
+  </p>
+
+  <p>
+   And somewhere between all the ordinary days,
+   unexpected moments and beautiful memories,
+   I hope we create stories that we'll remember
+   for a very long time.
+  </p>
+
+  <p>
+   I don't know what every tomorrow holds,
+   but I genuinely hope there are many more
+   beautiful moments waiting for us.
+  </p>
+
+  <p class="sign">
+   With all my love,<br>
+   Atharva ♡
+  </p>
+
+ </div>
+
+ <button class="btn" data-next="wishes">
+ YOUR TWELVE LITTLE WISHES →
+ </button>
+
+ <button class="back" data-next="chapter">← GO BACK</button>
+
+</section>
+
+<!-- MONTHLY WISHES -->
+
+<section class="screen" id="wishes">
+
+ <p class="eyebrow">TWELVE MONTHS · TWELVE WISHES</p>
+
+ <h1>
+ A year full of<br>
+ <span>beautiful possibilities.</span>
+ </h1>
+
+ <p class="subtitle">
+ Every month deserves a little wish.
+ </p>
+
+ <div class="months" id="months"></div>
+
+ <div class="wish" id="wish" aria-live="polite">
+ Choose a month to discover your wish ✧
+ </div>
+
+ <button class="btn" data-next="finale">
+ ONE LAST SURPRISE →
+ </button>
+
+ <button class="back" data-next="letter">← GO BACK</button>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="screen" id="finale">
+
+ <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+ <div class="final-orbit">✧</div>
+
+ <h1>
+ Happy New Year,<br>
+ <span>my Charu.</span>
+ </h1>
+
+ <p class="subtitle">
+ May this year be kinder, brighter
+ and more beautiful than you imagined.
+ </p>
+
+ <div class="quote">
+ "Perhaps the most beautiful things in life
+ are not the ones we plan, but the ones
+ that make us grateful they happened."
+ </div>
+
+ <p class="description">
+ Whatever this year brings, I hope it brings
+ you a thousand reasons to smile.
+ </p>
+
+ <p class="sign" style="margin-top:30px;font-size:23px">
+ Here's to 2027. ♡
+ </p>
+
+ <p class="footer">ALWAYS WISHING YOU BEAUTIFUL THINGS</p>
+
+ <button class="btn" data-next="opening">
+ EXPERIENCE AGAIN ↗
+ </button>
+
+</section>
+
+</main>
+
+<script>
+(function(){
+
+"use strict";
+
+// CREATE STARS
+
+const sky=document.getElementById("sky");
+
+for(let i=0;i<110;i++){
+
+ const star=document.createElement("div");
+
+ star.className="star";
+
+ star.style.left=(Math.random()*100)+"%";
+ star.style.top=(Math.random()*100)+"%";
+
+ const size=(Math.random()*2+1)+"px";
+
+ star.style.width=size;
+ star.style.height=size;
+
+ star.style.animationDelay=(Math.random()*4)+"s";
+ star.style.animationDuration=(2+Math.random()*4)+"s";
+
+ sky.appendChild(star);
+
+}
+
+// FLOATING GOLD PARTICLES
+
+for(let i=0;i<22;i++){
+
+ const particle=document.createElement("div");
+
+ particle.className="particle";
+
+ particle.style.left=(Math.random()*100)+"%";
+ particle.style.animationDuration=(9+Math.random()*13)+"s";
+ particle.style.animationDelay=(-Math.random()*15)+"s";
+
+ sky.appendChild(particle);
+
+}
+
+// NAVIGATION
+
+function showPage(id){
+
+ const target=document.getElementById(id);
+
+ if(!target)return;
+
+ document.querySelectorAll(".screen").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ target.classList.add("active");
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+}
+
+// BUTTON EVENTS
+
+document.addEventListener("click",function(event){
+
+ const button=event.target.closest("[data-next]");
+
+ if(!button)return;
+
+ showPage(button.dataset.next);
+
+});
+
+// TWELVE MONTHS
+
+const monthNames=[
+ "JANUARY","FEBRUARY","MARCH","APRIL",
+ "MAY","JUNE","JULY","AUGUST",
+ "SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"
+];
+
+const wishes=[
+ "May January bring fresh beginnings and beautiful opportunities.",
+ "May February remind you how much kindness and love you deserve.",
+ "May March give you courage to chase every dream.",
+ "May April surprise you with happiness in unexpected places.",
+ "May May bring growth, laughter and wonderful memories.",
+ "May June give you peace on even the busiest days.",
+ "May July be filled with moments that make you laugh endlessly.",
+ "May August remind you how strong and capable you are.",
+ "May September bring you closer to everything you dream about.",
+ "May October fill your days with little magical surprises.",
+ "May November give you countless reasons to be grateful.",
+ "May December leave you proud of the beautiful journey you've made."
+];
+
+const monthContainer=document.getElementById("months");
+const wishBox=document.getElementById("wish");
+
+monthNames.forEach(function(month,index){
+
+ const button=document.createElement("button");
+
+ button.type="button";
+ button.className="month";
+ button.textContent=month.substring(0,3);
+
+ button.addEventListener("click",function(){
+
+  document.querySelectorAll(".month").forEach(item=>{
+   item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  wishBox.textContent=wishes[index];
+
+ });
+
+ monthContainer.appendChild(button);
+
+});
+
+console.log("THE GOLDEN HOUR — Successfully initialized.");
+
+})();
+</script>
+
+</body>
+</html>
+```
